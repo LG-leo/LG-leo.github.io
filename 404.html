@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 这一页不存在 · LG-leo</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f6f7f9;--fg:#14171c;--muted:#5b6472;--line:#e3e6ec;--accent:#1a6dd4}
+  @media (prefers-color-scheme: dark){:root{--bg:#0f1115;--fg:#e7eaf0;--muted:#a2abbb;--line:#252b35;--accent:#6cb0ff}}
+  html[data-theme="light"]{--bg:#f6f7f9;--fg:#14171c;--muted:#5b6472;--line:#e3e6ec;--accent:#1a6dd4}
+  html[data-theme="dark"]{--bg:#0f1115;--fg:#e7eaf0;--muted:#a2abbb;--line:#252b35;--accent:#6cb0ff}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:24px}
+  .box{max-width:520px;text-align:center}
+  .code{font-size:64px;font-weight:800;letter-spacing:-.04em;margin:0;background:linear-gradient(92deg,var(--accent),#8b5cf6);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font-size:22px;margin:6px 0 10px}
+  p{color:var(--muted);font-size:15px;margin:0 0 22px}
+  a.btn{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;
+        font-weight:600;text-decoration:none}
+  a.plain{color:var(--muted);font-size:13px;margin-left:14px;text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="box">
+    <p class="code">404</p>
+    <h1>这一页不存在</h1>
+    <p>链接可能写错了，或者那门笔记还没建站点。回首页能看到全部 5 门学科。</p>
+    <a class="btn" href="/">回到首页</a>
+    <a class="plain" href="https://github.com/LG-leo?tab=repositories">看全部仓库</a>
+  </div>
+  <script>
+  (function(){try{var t=localStorage.getItem('lg-leo-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+</body>
+</html>

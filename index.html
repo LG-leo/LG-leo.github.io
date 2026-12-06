@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG-leo · IGCSE / AP 免费开源笔记</title>
+<meta name="description" content="LG-leo 的 IGCSE 与 AP 笔记总入口：Additional Maths 0606、Physics 0625、Biology 0610、Chemistry 0620、AP Precalculus。全部免费开源，按官方考纲逐条重排，提供 GitCode 国内镜像。">
+<meta name="author" content="Leo Yang (LG-leo)">
+<meta name="theme-color" content="#0f1115">
+<link rel="canonical" href="https://lg-leo.github.io/">
+<style>
+  :root{
+    --bg:#f6f7f9; --fg:#14171c; --muted:#5b6472; --card:#ffffff; --line:#e3e6ec;
+    --accent:#1a6dd4; --accent-soft:#eaf2fd; --pill:#eef1f6; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115; --fg:#e7eaf0; --muted:#a2abbb; --card:#161a21; --line:#252b35;
+      --accent:#6cb0ff; --accent-soft:#16263b; --pill:#1e242d; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  html[data-theme="light"]{
+    --bg:#f6f7f9; --fg:#14171c; --muted:#5b6472; --card:#ffffff; --line:#e3e6ec;
+    --accent:#1a6dd4; --accent-soft:#eaf2fd; --pill:#eef1f6; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1115; --fg:#e7eaf0; --muted:#a2abbb; --card:#161a21; --line:#252b35;
+    --accent:#6cb0ff; --accent-soft:#16263b; --pill:#1e242d; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  header.top{padding:56px 0 8px}
+  .kicker{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
+  h1{font-size:clamp(28px,5vw,44px); line-height:1.2; margin:0 0 12px; letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(92deg,var(--accent),#8b5cf6); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lede{font-size:17px; color:var(--muted); max-width:62ch; margin:0 0 18px}
+  .facts{display:flex; flex-wrap:wrap; gap:8px 10px; margin:0 0 8px; padding:0; list-style:none}
+  .facts li{font-size:13px; color:var(--muted); background:var(--pill); border:1px solid var(--line); padding:4px 10px; border-radius:999px}
+  .toggle{position:fixed; top:14px; right:14px; z-index:10; background:var(--card); color:var(--fg);
+    border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13px; cursor:pointer; box-shadow:var(--shadow)}
+  section{padding:34px 0}
+  h2{font-size:20px; margin:0 0 6px; letter-spacing:-.01em}
+  .sec-note{margin:0 0 20px; color:var(--muted); font-size:14px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 14px; box-shadow:var(--shadow); display:flex; flex-direction:column}
+  .card-top{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+  .tag{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--accent); background:var(--accent-soft); padding:3px 8px; border-radius:6px}
+  .pill{font-size:11px; color:var(--muted); background:var(--pill); border:1px solid var(--line); padding:3px 8px; border-radius:999px}
+  .card h3{font-size:18px; margin:0 0 4px; line-height:1.35}
+  .card h3 a{color:inherit}
+  .meta{margin:0 0 10px; font-size:13px; color:var(--muted)}
+  .desc{margin:0 0 16px; font-size:14.5px}
+  .links{margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--line); display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; align-items:center}
+  .links .primary{font-weight:600}
+  .links .off{color:var(--muted)}
+  .other{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .other li{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:14px}
+  .other .lbl{color:var(--muted); font-size:13px}
+  footer{border-top:1px solid var(--line); margin-top:26px; padding:24px 0 48px; font-size:13px; color:var(--muted)}
+  footer a{color:var(--muted); text-decoration:underline}
+  @media print{ .toggle{display:none} body{background:#fff; color:#000} .card{box-shadow:none} }
+</style>
+</head>
+<body id="top">
+<button class="toggle" id="theme" type="button" aria-label="切换深浅色">🌓 主题</button>
+
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">LG-leo · open source study notes</p>
+    <h1>按考纲重排的 <span class="grad">IGCSE / AP</span> 笔记</h1>
+    <p class="lede">全部免费、开源、纯 Markdown 可离线阅读。每条知识点按 CAIE / College Board 官方考纲对齐，删掉不考的，补齐答案模板与易错陷阱。</p>
+    <ul class="facts">
+      <li>5 门学科</li>
+      <li>Core + Extended 分层</li>
+      <li>中英双语</li>
+      <li>CC BY-NC-SA 4.0</li>
+      <li>GitCode 国内镜像</li>
+    </ul>
+  </header>
+
+  <section id="notes">
+    <h2>笔记</h2>
+    <p class="sec-note">点标题或「进入站点」直接读；GitHub 上是 Markdown 源文件，GitCode 是国内镜像（大陆访问更快）。</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-top"><span class="tag">IGCSE</span><span class="pill">静态站</span></div>
+        <h3><a href="https://lg-leo.github.io/IGCSE-Additional-Mathematics-Notes-0606/">Additional Mathematics 0606</a></h3>
+        <p class="meta">Topic 1–14 · 中英双版 · 完整推导</p>
+        <p class="desc">按 0606 官方考纲重排的独立讲义（非改编自任何教材），每个推导、例题、易错点都从零写起，适合把 200–500 小时压到 70–100 小时。</p>
+        <p class="links">
+          <a class="primary" href="https://lg-leo.github.io/IGCSE-Additional-Mathematics-Notes-0606/">进入站点 →</a>
+          <a href="https://github.com/LG-leo/IGCSE-Additional-Mathematics-Notes-0606">GitHub</a>
+          <a href="https://gitcode.com/oiiioiiiooiiioio/IG0606ADD_NOTEwithCAMcoursebook">GitCode 镜像</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag">IGCSE</span><span class="pill">静态站</span></div>
+        <h3><a href="https://lg-leo.github.io/IGCSE-PHYSICS-NOTE/">Physics 0625</a></h3>
+        <p class="meta">6 个 Topic · 28 个文件 · Core + Extended</p>
+        <p class="desc">按 CAIE 2026–2028 考纲逐条核对：<code>(E)</code> 全考纲含 Paper 2/4 答题模板，<code>(C)</code> 只留 Core（Paper 1/3）；附十年高频陷阱与 Paper 4 综合题型。</p>
+        <p class="links">
+          <a class="primary" href="https://lg-leo.github.io/IGCSE-PHYSICS-NOTE/">进入站点 →</a>
+          <a href="https://github.com/LG-leo/IGCSE-PHYSICS-NOTE">GitHub</a>
+          <a href="https://gitcode.com/oiiioiiiooiiioio/IGCSE_physics_note">GitCode 镜像</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag">IGCSE</span><span class="pill">仓库说明页</span></div>
+        <h3><a href="https://lg-leo.github.io/IGCSE-Biology_CUP_CAIE-Note/">Biology 0610</a></h3>
+        <p class="meta">Topic 1–21 · 42 个文件 · 中英双版</p>
+        <p class="desc">Extended 学习指南：章节编号严格按考纲 <code>N.x</code>，Core / Supplement 标注与官方一致，逐主题附考试提示、易错点与自检附录，另有跨主题 AO2 词汇表。</p>
+        <p class="links">
+          <a class="primary" href="https://lg-leo.github.io/IGCSE-Biology_CUP_CAIE-Note/">进入站点 →</a>
+          <a href="https://github.com/LG-leo/IGCSE-Biology_CUP_CAIE-Note">GitHub</a>
+          <a href="https://gitcode.com/oiiioiiiooiiioio/IGCSE_biology_NOTE">GitCode 镜像</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag">IGCSE</span><span class="pill">仓库说明页</span></div>
+        <h3><a href="https://lg-leo.github.io/IGCSE-chemistry-note/">Chemistry 0620</a></h3>
+        <p class="meta">Core + Extended · Paper 2/4 关键词</p>
+        <p class="desc">简练型（no fluff）：考纲摘要、AO2 关键词、有机推断模板、MCQ 陷阱、P6 实验模拟题，基于 15+ 份历年真题整理。</p>
+        <p class="links">
+          <a class="primary" href="https://lg-leo.github.io/IGCSE-chemistry-note/">进入站点 →</a>
+          <a href="https://github.com/LG-leo/IGCSE-chemistry-note">GitHub</a>
+          <span class="off">暂无镜像</span>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="tag">AP</span><span class="pill">仓库说明页</span></div>
+        <h3><a href="https://lg-leo.github.io/AP-precalculus-note/">AP Precalculus</a></h3>
+        <p class="meta">PART 1–4 · 中英双版</p>
+        <p class="desc">函数、三角、复数、向量四大板块：单元摘要 + 例题，用来补齐 AP 微积分之前必须扎实的代数与三角基本功。</p>
+        <p class="links">
+          <a class="primary" href="https://lg-leo.github.io/AP-precalculus-note/">进入站点 →</a>
+          <a href="https://github.com/LG-leo/AP-precalculus-note">GitHub</a>
+          <span class="off">暂无镜像</span>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="other">
+    <h2>其他项目</h2>
+    <p class="sec-note">与学习笔记无关，但同样开源在这台账号下。</p>
+    <ul class="other">
+      <li><a href="https://github.com/LG-leo/WarThunder_Issue">WarThunder_Issue</a> <span class="lbl">— 与 Gaijin 论坛审查 / AS13335 QoS 限速相关的技术记录与数据</span></li>
+      <li><a href="https://github.com/LG-leo/politics-analyze-">politics-analyze-</a> <span class="lbl">— 政治议题分析框架与案例（无站点）</span></li>
+      <li><a href="https://github.com/LG-leo?tab=repositories">全部仓库 →</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>本站只做导航，内容以各仓库为准。<br>
+    笔记作者 <a href="https://github.com/LG-leo">Leo Yang</a>，除另有说明外均以 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 授权：可共享、可改编，须署名、非商业、同协议发布。</p>
+    <p><a href="https://github.com/LG-leo/LG-leo.github.io">站点源码</a> · <a href="https://github.com/LG-leo/LG-leo">GitHub 主页</a> · <a href="#top">回到顶部</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var key='lg-leo-theme', root=document.documentElement, btn=document.getElementById('theme');
+  try{ var saved=localStorage.getItem(key); if(saved) root.setAttribute('data-theme',saved); }catch(e){}
+  function current(){
+    var t=root.getAttribute('data-theme');
+    if(t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function label(){ btn.textContent = current()==='dark' ? '☀️ 浅色' : '🌙 深色'; }
+  btn.addEventListener('click', function(){
+    var next = current()==='dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem(key, next); }catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>
